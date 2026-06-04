@@ -1,0 +1,41 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h2>报名列表</h2>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>活动</th>
+      <th>票务类型</th>
+      <th>状态</th>
+      <th>报名时间</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% registrations.forEach(function(reg) { %>
+      <tr>
+        <td><%= reg.id %></td>
+        <td><%= reg.eventName %></td>
+        <td><%= reg.ticketType %></td>
+        <td><span class="badge badge-<%= reg.status.toLowerCase() %>"><%= reg.status %></span></td>
+        <td><%= reg.registered_at %></td>
+        <td>
+          <% if (reg.status === 'REGISTERED') { %>
+            <form method="POST" action="/registrations/<%= reg.id %>/cancel" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-warning">取消报名</button>
+            </form>
+            <form method="POST" action="/registrations/<%= reg.id %>/attend" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-success">标记出席</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }); %>
+  </tbody>
+</table>
+
+<%- include('../layouts/footer') %>

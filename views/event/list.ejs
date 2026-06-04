@@ -1,0 +1,25 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h2>活动列表</h2>
+  <a href="/events/create" class="btn btn-primary">创建活动</a>
+</div>
+
+<div class="card-grid">
+  <% events.forEach(function(event) { %>
+    <div class="card">
+      <div class="card-body">
+        <span class="badge badge-<%= event.status.toLowerCase() %>"><%= event.status %></span>
+        <span class="badge badge-category"><%= event.category %></span>
+        <h3><a href="/events/<%= event.id %>"><%= event.title %></a></h3>
+        <p><%= event.description ? (event.description.length > 80 ? event.description.substring(0, 80) + '...' : event.description) : '' %></p>
+        <p class="text-muted"><%= event.start_time %> ~ <%= event.end_time %></p>
+        <% if (event.max_attendees) { %>
+          <p>最大参与人数: <%= event.max_attendees %></p>
+        <% } %>
+      </div>
+    </div>
+  <% }); %>
+</div>
+
+<%- include('../layouts/footer') %>

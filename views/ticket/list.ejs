@@ -1,0 +1,35 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h2>票务列表</h2>
+  <a href="/tickets/create" class="btn btn-primary">创建票务</a>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>活动ID</th>
+      <th>类型</th>
+      <th>价格</th>
+      <th>总量</th>
+      <th>剩余</th>
+      <th>创建时间</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% tickets.forEach(function(ticket) { %>
+      <tr>
+        <td><%= ticket.id %></td>
+        <td><a href="/events/<%= ticket.event_id %>">活动 #<%= ticket.event_id %></a></td>
+        <td><span class="badge badge-<%= ticket.type.toLowerCase() %>"><%= ticket.type %></span></td>
+        <td><%= ticket.price === 0 ? '免费' : '¥' + ticket.price.toFixed(2) %></td>
+        <td><%= ticket.quantity %></td>
+        <td><%= ticket.remaining %></td>
+        <td><%= ticket.created_at %></td>
+      </tr>
+    <% }); %>
+  </tbody>
+</table>
+
+<%- include('../layouts/footer') %>

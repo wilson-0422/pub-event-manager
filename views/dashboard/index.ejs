@@ -1,0 +1,54 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h2>仪表盘</h2>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3><%= stats.events.total %></h3>
+    <p>活动总数</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.events.published %></h3>
+    <p>已发布</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.events.draft %></h3>
+    <p>草稿</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.venues %></h3>
+    <p>场地</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.tickets %></h3>
+    <p>票务</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.registrations %></h3>
+    <p>报名</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.users %></h3>
+    <p>用户</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>即将开始的活动</h2>
+  <div class="card-grid">
+    <% upcomingEvents.forEach(function(event) { %>
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-<%= event.status.toLowerCase() %>"><%= event.status %></span>
+          <h3><a href="/events/<%= event.id %>"><%= event.title %></a></h3>
+          <p class="text-muted"><%= event.category %></p>
+          <p><%= event.start_time %></p>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+<%- include('../layouts/footer') %>

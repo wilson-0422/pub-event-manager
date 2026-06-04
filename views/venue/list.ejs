@@ -1,0 +1,26 @@
+<%- include('../layouts/header') %>
+
+<div class="page-header">
+  <h2>场地列表</h2>
+  <a href="/venues/create" class="btn btn-primary">创建场地</a>
+</div>
+
+<div class="card-grid">
+  <% venues.forEach(function(venue) { %>
+    <div class="card">
+      <div class="card-body">
+        <h3><a href="/venues/<%= venue.id %>"><%= venue.name %></a></h3>
+        <p><strong>地址:</strong> <%= venue.address %></p>
+        <p><strong>容量:</strong> <%= venue.capacity %>人</p>
+        <% if (venue.facilities) { %>
+          <p><strong>设施:</strong> <%= venue.facilities %></p>
+        <% } %>
+        <% if (venue.contact_phone) { %>
+          <p><strong>联系电话:</strong> <%= venue.contact_phone %></p>
+        <% } %>
+      </div>
+    </div>
+  <% }); %>
+</div>
+
+<%- include('../layouts/footer') %>

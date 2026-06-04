@@ -1,0 +1,24 @@
+<%- include('../layouts/header') %>
+
+<div class="detail-page">
+  <div class="page-header">
+    <h2><%= venue.name %></h2>
+    <a href="/venues" class="btn btn-secondary">返回列表</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <p><strong>地址:</strong> <%= venue.address %></p>
+      <p><strong>容量:</strong> <%= venue.capacity %>人</p>
+      <% if (venue.facilities) { %>
+        <p><strong>设施:</strong> <%= venue.facilities %></p>
+      <% } %>
+      <% if (venue.contact_phone) { %>
+        <p><strong>联系电话:</strong> <%= venue.contact_phone %></p>
+      <% } %>
+      <p><strong>创建时间:</strong> <%= venue.created_at %></p>
+    </div>
+  </div>
+</div>
+
+<%- include('../layouts/footer') %>

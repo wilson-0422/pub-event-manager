@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' - 活动管理系统' : '活动管理系统' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="/">活动管理系统</a>
+    </div>
+    <div class="nav-links">
+      <a href="/">首页</a>
+      <a href="/events">活动</a>
+      <a href="/venues">场地</a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="/dashboard">仪表盘</a>
+        <a href="/tickets">票务</a>
+        <a href="/registrations">报名</a>
+        <a href="/schedules">日程</a>
+        <a href="/logout">退出</a>
+      <% } else { %>
+        <a href="/login">登录</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">
+    <%- body %>
+  </main>
+  <footer class="footer">
+    <p>&copy; 2024 活动管理系统. All rights reserved.</p>
+  </footer>
+</body>
+</html>

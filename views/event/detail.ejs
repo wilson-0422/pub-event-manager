@@ -1,0 +1,111 @@
+<%- include('../layouts/header') %>
+
+<div class="detail-page">
+  <div class="page-header">
+    <h2><%= event.title %></h2>
+    <div>
+      <a href="/events/<%= event.id %>/edit" class="btn btn-secondary">编辑</a>
+      <form method="POST" action="/events/<%= event.id %>/delete" style="display:inline">
+        <button type="submit" class="btn btn-danger" onclick="return confirm('确定删除此活动？')">删除</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      <div class="card">
+        <div class="card-body">
+          <span class="badge badge-<%= event.status.toLowerCase() %>"><%= event.status %></span>
+          <span class="badge badge-category"><%= event.category %></span>
+          <h3>活动详情</h3>
+          <p><%= event.description || '暂无描述' %></p>
+          <p><strong>开始时间:</strong> <%= event.start_time %></p>
+          <p><strong>结束时间:</strong> <%= event.end_time %></p>
+          <% if (event.max_attendees) { %>
+            <p><strong>最大参与人数:</strong> <%= event.max_attendees %></p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>票务信息</h3>
+          <% if (tickets && tickets.length > 0) { %>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>类型</th>
+                  <th>价格</th>
+                  <th>总量</th>
+                  <th>剩余</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% tickets.forEach(function(ticket) { %>
+                  <tr>
+                    <td><%= ticket.type %></td>
+                    <td><%= ticket.price === 0 ? '免费' : '¥' + ticket.price %></td>
+                    <td><%= ticket.quantity %></td>
+                    <td><%= ticket.remaining %></td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <p>暂无票务信息</p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>活动日程</h3>
+          <% if (schedules && schedules.length > 0) { %>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>标题</th>
+                  <th>演讲者</th>
+                  <th>开始时间</th>
+                  <th>结束时间</th>
+                  <th>地点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% schedules.forEach(function(s) { %>
+                  <tr>
+                    <td><%= s.title %></td>
+                    <td><%= s.speaker || '-' %></td>
+                    <td><%= s.start_time %></td>
+                    <td><%= s.end_time %></td>
+                    <td><%= s.location || '-' %></td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <p>暂无日程信息</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-sidebar">
+      <% if (venue) { %>
+        <div class="card">
+          <div class="card-body">
+            <h3>场地信息</h3>
+            <p><strong>名称:</strong> <%= venue.name %></p>
+            <p><strong>地址:</strong> <%= venue.address %></p>
+            <p><strong>容量:</strong> <%= venue.capacity %>人</p>
+            <% if (venue.facilities) { %>
+              <p><strong>设施:</strong> <%= venue.facilities %></p>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../layouts/footer') %>

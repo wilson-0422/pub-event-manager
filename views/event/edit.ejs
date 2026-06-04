@@ -1,0 +1,65 @@
+<%- include('../layouts/header') %>
+
+<div class="form-container">
+  <h2>编辑活动</h2>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+  <form method="POST" action="/events/<%= event.id %>/edit">
+    <div class="form-group">
+      <label for="title">活动标题</label>
+      <input type="text" id="title" name="title" value="<%= event.title %>" required>
+    </div>
+    <div class="form-group">
+      <label for="description">活动描述</label>
+      <textarea id="description" name="description" rows="4"><%= event.description || '' %></textarea>
+    </div>
+    <div class="form-group">
+      <label for="venue_id">场地</label>
+      <select id="venue_id" name="venue_id">
+        <option value="">-- 选择场地 --</option>
+        <% venues.forEach(function(venue) { %>
+          <option value="<%= venue.id %>" <%= event.venue_id === venue.id ? 'selected' : '' %>><%= venue.name %> (容量: <%= venue.capacity %>)</option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="category">活动类别</label>
+      <select id="category" name="category">
+        <option value="CONFERENCE" <%= event.category === 'CONFERENCE' ? 'selected' : '' %>>会议</option>
+        <option value="EXHIBITION" <%= event.category === 'EXHIBITION' ? 'selected' : '' %>>展览</option>
+        <option value="CONCERT" <%= event.category === 'CONCERT' ? 'selected' : '' %>>演出</option>
+        <option value="WORKSHOP" <%= event.category === 'WORKSHOP' ? 'selected' : '' %>>工作坊</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="start_time">开始时间</label>
+      <input type="datetime-local" id="start_time" name="start_time" value="<%= event.start_time ? event.start_time.replace(' ', 'T').substring(0, 16) : '' %>" required>
+    </div>
+    <div class="form-group">
+      <label for="end_time">结束时间</label>
+      <input type="datetime-local" id="end_time" name="end_time" value="<%= event.end_time ? event.end_time.replace(' ', 'T').substring(0, 16) : '' %>" required>
+    </div>
+    <div class="form-group">
+      <label for="status">状态</label>
+      <select id="status" name="status">
+        <option value="DRAFT" <%= event.status === 'DRAFT' ? 'selected' : '' %>>草稿</option>
+        <option value="PUBLISHED" <%= event.status === 'PUBLISHED' ? 'selected' : '' %>>已发布</option>
+        <option value="CANCELLED" <%= event.status === 'CANCELLED' ? 'selected' : '' %>>已取消</option>
+        <option value="COMPLETED" <%= event.status === 'COMPLETED' ? 'selected' : '' %>>已完成</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="max_attendees">最大参与人数</label>
+      <input type="number" id="max_attendees" name="max_attendees" value="<%= event.max_attendees || '' %>">
+    </div>
+    <div class="form-group">
+      <label for="cover_image">封面图片URL</label>
+      <input type="text" id="cover_image" name="cover_image" value="<%= event.cover_image || '' %>">
+    </div>
+    <button type="submit" class="btn btn-primary">保存</button>
+    <a href="/events/<%= event.id %>" class="btn btn-secondary">取消</a>
+  </form>
+</div>
+
+<%- include('../layouts/footer') %>

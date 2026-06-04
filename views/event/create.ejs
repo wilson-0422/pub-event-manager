@@ -1,0 +1,63 @@
+<%- include('../layouts/header') %>
+
+<div class="form-container">
+  <h2>创建活动</h2>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+  <form method="POST" action="/events/create">
+    <div class="form-group">
+      <label for="title">活动标题</label>
+      <input type="text" id="title" name="title" required>
+    </div>
+    <div class="form-group">
+      <label for="description">活动描述</label>
+      <textarea id="description" name="description" rows="4"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="venue_id">场地</label>
+      <select id="venue_id" name="venue_id">
+        <option value="">-- 选择场地 --</option>
+        <% venues.forEach(function(venue) { %>
+          <option value="<%= venue.id %>"><%= venue.name %> (容量: <%= venue.capacity %>)</option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="category">活动类别</label>
+      <select id="category" name="category">
+        <option value="CONFERENCE">会议</option>
+        <option value="EXHIBITION">展览</option>
+        <option value="CONCERT">演出</option>
+        <option value="WORKSHOP">工作坊</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="start_time">开始时间</label>
+      <input type="datetime-local" id="start_time" name="start_time" required>
+    </div>
+    <div class="form-group">
+      <label for="end_time">结束时间</label>
+      <input type="datetime-local" id="end_time" name="end_time" required>
+    </div>
+    <div class="form-group">
+      <label for="status">状态</label>
+      <select id="status" name="status">
+        <option value="DRAFT">草稿</option>
+        <option value="PUBLISHED">已发布</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="max_attendees">最大参与人数</label>
+      <input type="number" id="max_attendees" name="max_attendees">
+    </div>
+    <div class="form-group">
+      <label for="cover_image">封面图片URL</label>
+      <input type="text" id="cover_image" name="cover_image">
+    </div>
+    <button type="submit" class="btn btn-primary">创建</button>
+    <a href="/events" class="btn btn-secondary">取消</a>
+  </form>
+</div>
+
+<%- include('../layouts/footer') %>
